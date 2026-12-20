@@ -1,0 +1,21 @@
+{
+  "id": "SAMPLE_TASK_JSON",
+  "description": "二级展开式斜齿圆柱齿轮减速器标准 JSON 输入样例",
+  "inputs": {
+    "belt_force_N": 2350,
+    "belt_speed_ms": 1.32,
+    "drum_diameter_mm": 310,
+    "service_life_h": 28800,
+    "gear_type": "helical",
+    "helix_angle_deg": 12,
+    "front_drive": "direct",
+    "pinion_material": "40Cr_调质",
+    "gear_material": "45钢_正火",
+    "shaft_material": "40Cr_调质",
+    "shaft_system": "integral",
+    "backlash_mm": 0.1
+  },
+  "limits": {
+    "speed_error_pct": 5.0
+  }
+}

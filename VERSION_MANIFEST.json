@@ -1,0 +1,834 @@
+{
+  "product": "Reducer Course-Design Workbench v1.1",
+  "version": "1.1.0",
+  "generated_at": "2026-12-20T19:19:25",
+  "file_count": 165,
+  "total_bytes": 2072396,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 78,
+      "sha256": "13e2eca0e8511c03ec067b632c9d1f7d556941e93ee226d389926451fbbfb2bc"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 204,
+      "sha256": "16d7c8721cce7953cec504953f07234156b0f730cc09ed0fce3f12dd0218f3d1"
+    },
+    {
+      "path": "apps/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/course_design_workbench/__init__.py",
+      "bytes": 75,
+      "sha256": "bf89c3998725b8654b93f4116b784b7f3603eb16e568379c696f3b683a6085a2"
+    },
+    {
+      "path": "apps/course_design_workbench/server.py",
+      "bytes": 35451,
+      "sha256": "c8ba5d63641bc9e2a44c580bb7121481a79487a99f0ace987d41fafcf2e4581d"
+    },
+    {
+      "path": "apps/course_design_workbench/static/index.html",
+      "bytes": 51533,
+      "sha256": "c1b7b52bc4a1c070d515eee9221312e417c5a131c60fec701aadc1fe0fef9f9f"
+    },
+    {
+      "path": "backend/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/storage/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/storage/database.py",
+      "bytes": 17852,
+      "sha256": "3399c681fc54a3b0448bcb138988562a8145b41077d7221f30a4f96c1d7052a6"
+    },
+    {
+      "path": "backend/storage/file_manager.py",
+      "bytes": 4467,
+      "sha256": "cec6aaa1be71ce94b3d2b4ca67e9b2ae15e89e0693475d3dc83fe74791e4afeb"
+    },
+    {
+      "path": "core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "core/agent/__init__.py",
+      "bytes": 258,
+      "sha256": "efe789df36a0bb490dc8b4ad2b93b21b3fd9270a2365317ffe87e7109daace66"
+    },
+    {
+      "path": "core/agent/engineering_agent.py",
+      "bytes": 12270,
+      "sha256": "710c27c61efae9294419466be3ca8b4871dc85cb51872fb8516149da6e067fb2"
+    },
+    {
+      "path": "core/agent/tools.py",
+      "bytes": 27456,
+      "sha256": "e9ea93f6440a03296c5be13ae8e378f3817e6b68b02ff8ffee999ebe420e0500"
+    },
+    {
+      "path": "core/calculation_engine/__init__.py",
+      "bytes": 335,
+      "sha256": "c5054844d9dc1cceb624d2dbdd7a30285d1389b607799ffab1f880cb06d2f7a1"
+    },
+    {
+      "path": "core/calculation_engine/framework.py",
+      "bytes": 7440,
+      "sha256": "903a0941ba51572c36ae1b65cc4a9df7d244dd08aecdfd7e73374e6a32acf57c"
+    },
+    {
+      "path": "core/document_intelligence/__init__.py",
+      "bytes": 324,
+      "sha256": "e4dd2c8bbc1435d30217df8b530b77905f89952a3a514ebc8b7cec0580bd923b"
+    },
+    {
+      "path": "core/document_intelligence/extractor.py",
+      "bytes": 19965,
+      "sha256": "61b9a5d1ba7b62c26eb80611f71d4725fb4634d1e465c5cbb03c0e4ca59ed10c"
+    },
+    {
+      "path": "core/document_intelligence/parsers.py",
+      "bytes": 9279,
+      "sha256": "197b80b8669e8bee7ae123f01a84a6ff18af958cc98b7d684f2a24c178a3a5e9"
+    },
+    {
+      "path": "core/drawing_engine/__init__.py",
+      "bytes": 893,
+      "sha256": "efc3ebcd0a3e5d8a501fa5cf39fe5cb8948b57a5ac321f4bace554c816b3f575"
+    },
+    {
+      "path": "core/drawing_engine/drawing_generator.py",
+      "bytes": 38229,
+      "sha256": "7c17344aaa78895cfa9bbbbbbb8ba814fca0a28e84911246d43b9ba361d1d0b0"
+    },
+    {
+      "path": "core/drawing_engine/freecad_techdraw_backend.py",
+      "bytes": 3896,
+      "sha256": "8ac0f8d2001f7abe48ceab215b418ee559d621d0c02e8598320b5d28d18d5819"
+    },
+    {
+      "path": "core/drawing_engine/nx_drafting_backend.py",
+      "bytes": 4811,
+      "sha256": "4dcfa8da216eeba3d692e1c203b293a569d0a6f6bf6a71b2c9d0cf7f7404f509"
+    },
+    {
+      "path": "core/environment_audit.py",
+      "bytes": 9510,
+      "sha256": "48c032b518e3eec6df01204ce080e7c4ee4a2188c634758bee2efcdb2cb64b2c"
+    },
+    {
+      "path": "core/modeling_engine/__init__.py",
+      "bytes": 600,
+      "sha256": "4f9c5bb9927a8d15544e1b311233c2145bcf7fece30795587e6178ed03746beb"
+    },
+    {
+      "path": "core/modeling_engine/base.py",
+      "bytes": 1336,
+      "sha256": "01da44b576513a11c3d3a6e73cdb8f043109ea8be92d89b0992df4a052ae30b5"
+    },
+    {
+      "path": "core/modeling_engine/codex_cad_agent.py",
+      "bytes": 8315,
+      "sha256": "8e2b514545626476166913e4f9b83fb92303542ab64ded731774a2e8493420d5"
+    },
+    {
+      "path": "core/modeling_engine/freecad_backend.py",
+      "bytes": 2604,
+      "sha256": "405593487ec08575a6a0625559eb758ae059d8840dba875ae3e0164ccd499c15"
+    },
+    {
+      "path": "core/modeling_engine/mesh_pipeline.py",
+      "bytes": 8851,
+      "sha256": "c6b28214f9c5d0b69f3dee26643b3bcb33cde57f9d219b1d0e89c1ca70fa0457"
+    },
+    {
+      "path": "core/modeling_engine/nx_gearbox_journal_template.py",
+      "bytes": 51536,
+      "sha256": "a97ce6842c5b3466f1f6f7a500ebd600e6eaf512adc99f585ff522cf6c52cbba"
+    },
+    {
+      "path": "core/modeling_engine/nx_readback.py",
+      "bytes": 8660,
+      "sha256": "141969fdeb286aa6c65b7759d3415e1bf4457922deac3f58ca92328e2dce0ef7"
+    },
+    {
+      "path": "core/modeling_engine/ug_nx_backend.py",
+      "bytes": 9516,
+      "sha256": "0d0cfe8c36bd62819ef4a3a6d7abd71a3e2b2077a50d3893ed4f51154abeb789"
+    },
+    {
+      "path": "core/report_engine/__init__.py",
+      "bytes": 430,
+      "sha256": "f70669dae753710c16155b5a7ff3374bbf3ed52a978c2c218e4a8980aa908132"
+    },
+    {
+      "path": "core/report_engine/docx_builder.py",
+      "bytes": 18254,
+      "sha256": "19ec3dada858f4fbbf237dcad8a0ab31fe9b95bfcedc33cb3a5966a19cad9e14"
+    },
+    {
+      "path": "core/report_engine/extractors.py",
+      "bytes": 13117,
+      "sha256": "e0dc03119a3628d7bc613e60f520150c2b2c748cea69fe7d37112927d1f3b8f5"
+    },
+    {
+      "path": "core/report_engine/fonts.py",
+      "bytes": 1535,
+      "sha256": "7e33624fdf76eaba2c49529afb28037f1abbd7cdce9e3de808cc19f1c6cd2247"
+    },
+    {
+      "path": "core/report_engine/generator.py",
+      "bytes": 6318,
+      "sha256": "a4fd1cbd744226ddf6f6a1a28efe632f17191356f0ede9939e43152e1de0da17"
+    },
+    {
+      "path": "core/report_engine/pdf_builder.py",
+      "bytes": 15928,
+      "sha256": "7e1af490854b2f446938899324be79555219e97d18261d66d486015e87eb15d0"
+    },
+    {
+      "path": "core/report_engine/tables.py",
+      "bytes": 13752,
+      "sha256": "355f1abab87212bad311cde2066f64107858322b54d84c436ccd3758a58f2239"
+    },
+    {
+      "path": "core/report_engine/xlsx_builder.py",
+      "bytes": 8121,
+      "sha256": "912f00abd14009d6f35610e6b7db5e38fd6782052897d0804a07339505830d39"
+    },
+    {
+      "path": "core/simulation_engine/__init__.py",
+      "bytes": 614,
+      "sha256": "fcea48d7d835245911ce205a62a7dacf798a7e28a8ef02d58aaa384fcdeec34c"
+    },
+    {
+      "path": "core/simulation_engine/ansys_calculix_adapter.py",
+      "bytes": 8506,
+      "sha256": "cda773eb7884b51fb562ed3bf308f93331bedb09a11e9a74bd0d087bf53ce9e3"
+    },
+    {
+      "path": "core/simulation_engine/base.py",
+      "bytes": 3533,
+      "sha256": "32095387ebc864b85be517a654a9db60bb449afe738343e563307d7a50c19897"
+    },
+    {
+      "path": "core/simulation_engine/control_sim_adapter.py",
+      "bytes": 8754,
+      "sha256": "95b1c460328745e3b3a6a4543508e3e52b484565d300c2a9f993ff9f972daedf"
+    },
+    {
+      "path": "core/simulation_engine/matlab_adapter.py",
+      "bytes": 5967,
+      "sha256": "5f353dc724a69e253bf8112505bc4946d1a19ba5068c87cab089ad1deaf389e0"
+    },
+    {
+      "path": "core/simulation_engine/shaft_fem_adapter.py",
+      "bytes": 18510,
+      "sha256": "87aa327c4edaa0cf5a4d39547c054d2b1af6d3f9b0169d6dc8371ff39d49ac2e"
+    },
+    {
+      "path": "core/task_planner/__init__.py",
+      "bytes": 169,
+      "sha256": "858cb1ff26a812ce786ecdaf715e11df87523cd5f3e42ab855f8b474fec193b3"
+    },
+    {
+      "path": "core/task_planner/planner.py",
+      "bytes": 9020,
+      "sha256": "83e6441f3a40ea329d7722145b3aba5cc2407fd51a11ae7a5596e7eaee3e7b26"
+    },
+    {
+      "path": "core/validation_engine/__init__.py",
+      "bytes": 306,
+      "sha256": "09ab43be0b19c53c679a105c320a0fbcbc9ef345ef375b81800116f0443a6115"
+    },
+    {
+      "path": "core/validation_engine/domain_auditors.py",
+      "bytes": 22287,
+      "sha256": "e119126c8b071d0c80e83a97ab45f58d6ebec35aa6601668ed6efa5d16acae61"
+    },
+    {
+      "path": "core/validation_engine/pdf_exporter.py",
+      "bytes": 4495,
+      "sha256": "45e5acc3843d0ea07f38d91a4ec73b725d1328c155a3f3dd60dd85d422afe0fc"
+    },
+    {
+      "path": "core/validation_engine/validator.py",
+      "bytes": 6756,
+      "sha256": "62929781e227b47e82c35984784a9984bb85578e5f0a126e75cf8c9cb9610756"
+    },
+    {
+      "path": "core/workflow_engine/__init__.py",
+      "bytes": 126,
+      "sha256": "86c989243d838fe824ebd0a7cb031c151f338033aa188dce7615913ae0d2ace8"
+    },
+    {
+      "path": "core/workflow_engine/engine.py",
+      "bytes": 19354,
+      "sha256": "93e46721bd6c0d90ae30a624c9df6fc701b10a1656ee7b3c1410836a60f0d339"
+    },
+    {
+      "path": "examples/sample_direct_helical.md",
+      "bytes": 478,
+      "sha256": "c9223bffe378cc6fad3164a5ec4b926dd36dddea791389901b150e934c28aa01"
+    },
+    {
+      "path": "examples/sample_task.json",
+      "bytes": 545,
+      "sha256": "e177487056eab3eb5fb482cb68c0f2d80c9d1ecf1f109d6978d901a2e38a5e4d"
+    },
+    {
+      "path": "examples/sample_vbelt_spur.md",
+      "bytes": 522,
+      "sha256": "70abce6fc104a1a5f0c52f13c99fa92a949443cb97bf637f3ac8ad42e27e2e75"
+    },
+    {
+      "path": "install_skills.ps1",
+      "bytes": 714,
+      "sha256": "b08b8884c15bdd779b2a0ecefbab2078ed0e69eed084ed52256bba4160471f1f"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1101,
+      "sha256": "cd8fc017b48a88ab13489d757e39ae430c96cd2bf67e0ea4b3e74b64ca5b4f53"
+    },
+    {
+      "path": "plugins/__init__.py",
+      "bytes": 639,
+      "sha256": "9b050155c878bab33f5f2814f57803f33642f96a9ebffde736b685017859599b"
+    },
+    {
+      "path": "plugins/base.py",
+      "bytes": 2349,
+      "sha256": "d0d2596c5fa0b67c3b8ab92294afe59bd0ea8c93858b56f8b068848061ebbb56"
+    },
+    {
+      "path": "plugins/gearbox/__init__.py",
+      "bytes": 385,
+      "sha256": "e77e023dafd138bdee8f120c1842dad60b638ffd1366836d6a2a7f043b864183"
+    },
+    {
+      "path": "plugins/gearbox/bearings.py",
+      "bytes": 10742,
+      "sha256": "43e9737430afb48ce69d05de3d24efc8d4c0c373cd6d4e39194f30634da03028"
+    },
+    {
+      "path": "plugins/gearbox/cad_spec.py",
+      "bytes": 6950,
+      "sha256": "2962e135b5cc42f7f423c5a2e718be33fa24d7d96a6b9f96e24e70dd4f2655f3"
+    },
+    {
+      "path": "plugins/gearbox/catalogs.py",
+      "bytes": 17948,
+      "sha256": "40ff1b8fd8d03d2899134c502ebf713de8cd275b5dfe08ad97f867f6f896aeaa"
+    },
+    {
+      "path": "plugins/gearbox/gears.py",
+      "bytes": 28460,
+      "sha256": "7d2bb2f539d9e80363b1f834a102e3d28163b01dff7b444b680b8df1aca4628b"
+    },
+    {
+      "path": "plugins/gearbox/housing_lubrication.py",
+      "bytes": 12589,
+      "sha256": "19f26deb47684101df472fecf9a2736be875f5b064c0ee2795b85c236ce28bd5"
+    },
+    {
+      "path": "plugins/gearbox/keys_couplings.py",
+      "bytes": 8457,
+      "sha256": "fb01ae79ab2019279b0e789ecdb36a4a1f5a456ccab12a570b4c7e2a04122722"
+    },
+    {
+      "path": "plugins/gearbox/motor_drive.py",
+      "bytes": 16940,
+      "sha256": "979b369a127c3066cd4a4436cf8392585f638950fea08f62571cae51b3fdd851"
+    },
+    {
+      "path": "plugins/gearbox/pipeline.py",
+      "bytes": 2891,
+      "sha256": "27b96eb680e1e86961927dd88723760abd78c8709fcaced898cb2a7262038d36"
+    },
+    {
+      "path": "plugins/gearbox/plugin.py",
+      "bytes": 2473,
+      "sha256": "1abff7fbbc7d64478a9503eb90d680333c7a5b6214b16ebeff104292f917262e"
+    },
+    {
+      "path": "plugins/gearbox/shafts.py",
+      "bytes": 36464,
+      "sha256": "5438e4f99562944ceb9a2768a80331d3afce10a07da5bdbe85439dfc15a7c6b6"
+    },
+    {
+      "path": "plugins/gearbox/standards.py",
+      "bytes": 12865,
+      "sha256": "4302a29618bbf4b827ea036f99d26b0f4191391977d0f39cd7a014340549a29c"
+    },
+    {
+      "path": "plugins/gearbox/tolerance_stackup.py",
+      "bytes": 11256,
+      "sha256": "fdf56f1ad9a8c79c7a266e2e7d591e1f2f59ecfdb24488a5a69ba5ca42c2b3f6"
+    },
+    {
+      "path": "plugins/gearbox/traceability.py",
+      "bytes": 6264,
+      "sha256": "73dea9828bb1fc7c39a1ce754e4c840de35d789b7b605c3005fc8f2df343513c"
+    },
+    {
+      "path": "plugins/gearbox/vbelt.py",
+      "bytes": 7744,
+      "sha256": "698f4155cf512a9e6425ff728cff79bffbc348084e84a06380b5620383627b28"
+    },
+    {
+      "path": "plugins/gearbox/verifier.py",
+      "bytes": 4480,
+      "sha256": "afe968343b73b00c0a0bdb4ce36ba5abf34bba8a21daa4a8953a9b230edf2973"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 457,
+      "sha256": "26e233db6a5473aee8f689edc03beafc1c2cd43e44afc1e190b806e400a37395"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5559,
+      "sha256": "57d6f2a301789c23c8d2e749c0639a0947a678ee500363672c58e2ef84135971"
+    },
+    {
+      "path": "requirements-optional.txt",
+      "bytes": 154,
+      "sha256": "e1ce632f69d608633a89f3bb7389d44a74fe41b70b4f4e390f9090cd4f1934e8"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 329,
+      "sha256": "75870b553c9e799110d76dd36d801de6e095f23e5df62d551182f2d083faab7d"
+    },
+    {
+      "path": "shared/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/models/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/schemas/__init__.py",
+      "bytes": 1183,
+      "sha256": "0d22b484bc39962b3ded727f3e5ff25fdff9fbae0010e9614685e28b5a0dee59"
+    },
+    {
+      "path": "shared/schemas/calculation.py",
+      "bytes": 1634,
+      "sha256": "4965ef91a0e22e052fa3b12d35277ecb8fdae3cc246d3a3ccfe4928b61be5ef5"
+    },
+    {
+      "path": "shared/schemas/project.py",
+      "bytes": 1491,
+      "sha256": "508cb2870321cbb660e58a7b16b50d99e810788ff23a8696a0cc5464a1e8f67e"
+    },
+    {
+      "path": "shared/schemas/requirements.py",
+      "bytes": 1813,
+      "sha256": "7317dc4a31106e09d1c2d5d44b05a6e1adc538935a0ee9c478a6ac51b60efad2"
+    },
+    {
+      "path": "shared/schemas/validation.py",
+      "bytes": 962,
+      "sha256": "fa8e27374905935faa407df063595054631189332a51c726fa493ee80b8ab8bf"
+    },
+    {
+      "path": "shared/schemas/workflow.py",
+      "bytes": 1619,
+      "sha256": "7f7325ce700f1a947e5b02b661371ccf1a5751989019b0ed381f3c71447d16d9"
+    },
+    {
+      "path": "shared/units/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "shared/units/units.py",
+      "bytes": 3455,
+      "sha256": "3dc43eadb007cdb2dedd0f4dc5f37a9b6e57c59c74c0e13cf5790fd17de62b58"
+    },
+    {
+      "path": "shared/utilities/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "skills/mechanical-design/agents/openai.yaml",
+      "bytes": 162,
+      "sha256": "4d5bffa7522631a9948758dc144156a6d5e2885438fa450e15d0cea3e3b911f1"
+    },
+    {
+      "path": "skills/mechanical-design/assets/viewer.html",
+      "bytes": 4867,
+      "sha256": "9b5f0a64639b96bcf222a18ec147d105071cbaec4f2c8fb976ec21ce9073bf41"
+    },
+    {
+      "path": "skills/mechanical-design/references/inputs.md",
+      "bytes": 1942,
+      "sha256": "f0ce8d09af4b4c484432618ea60db28689db0d78387a8354a7bd9afcaa1da2c0"
+    },
+    {
+      "path": "skills/mechanical-design/references/model.md",
+      "bytes": 2801,
+      "sha256": "2db4db3574c92e65808fb94e5068d3ee38ee32af98fcb9da0325a3ab0cb19df3"
+    },
+    {
+      "path": "skills/mechanical-design/references/sources.md",
+      "bytes": 3754,
+      "sha256": "83332208ef4e21d1a894a95d98dc4cc897f001c8c0a76996133f6c6fc92b4275"
+    },
+    {
+      "path": "skills/mechanical-design/references/split_power_and_tolerance_chains.md",
+      "bytes": 6026,
+      "sha256": "6f213a568d73371a62b8b74eed02e3d9e739753e2f394446c092431e78ce50cf"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/autonomous_loop.py",
+      "bytes": 16944,
+      "sha256": "e5906a72b440d11cc276160b3581bfb96288941b3ed42fc7a22c39e8a3375d89"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/bearing_support.py",
+      "bytes": 4952,
+      "sha256": "cc7df265e9e23fee7ef678c53cacad783734cf5c4ce9b5d0208767e1273969b1"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/cross_consistency.py",
+      "bytes": 7801,
+      "sha256": "b7e3f7d1783eb58a5a16caaa0d18db1e402812ec707956f39b1a76e61f3a7a01"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/deliver.py",
+      "bytes": 9286,
+      "sha256": "bdc98b32c4071f8f9ad19c964d572d5728266dc3fb6f593329599d3580d2ebef"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/engine.py",
+      "bytes": 16210,
+      "sha256": "5055be06ecfd5df994759330899cd889ca0af16d881ad3399fe03a9642aaf8cc"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/intake.py",
+      "bytes": 2746,
+      "sha256": "c7870032865a8410e4d0817ad40c9e67a5b64a68e5653c1c03f917595e27b353"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/mesh.py",
+      "bytes": 2504,
+      "sha256": "3f74002ddc67c3add4f7da7f7d9d192bba2424193aae1c329bf9304d561eb296"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/native.py",
+      "bytes": 2017,
+      "sha256": "250b6bdf03431082893c1cdb8c5569d0ed0c4416e0b80ffa8330c40c3d15e8f2"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/produce_course_design.py",
+      "bytes": 6103,
+      "sha256": "a34a23469b23e7eaa70f5a2f5e9d964ced8006818fb041451cb4223b1042d0e4"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/run.py",
+      "bytes": 13707,
+      "sha256": "3c41232d34197e421d738104db909ca7fd10dad55efdcf0c2aa142f90322e5cb"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/solid.py",
+      "bytes": 4917,
+      "sha256": "96cfe9116723ad2abd1345337eba6dac38e277c48bdb11f87d3a6b406e0ed894"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/structure.py",
+      "bytes": 17071,
+      "sha256": "3556ccff71e38b5af6d872e8a205f42c14c057244ba42c427481f58741ae5f86"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/task_intake.py",
+      "bytes": 27651,
+      "sha256": "16d3b7a5d494659ae52b4f267beffc2230dc78b9200db148e2706bf39a3e4c6f"
+    },
+    {
+      "path": "skills/mechanical-design/scripts/translate.py",
+      "bytes": 2411,
+      "sha256": "6b2bb14d9f5f8fd1c401abe4630b486610b8bfab59a5bc5ba4c47a2c5bc401fd"
+    },
+    {
+      "path": "skills/mechanical-design/SKILL.md",
+      "bytes": 6031,
+      "sha256": "5e7f86735941dfb39fd77b72ca939acf9d3e2279c11dd872c1e631949f1237dd"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/references/adversarial_review_checklist.md",
+      "bytes": 5528,
+      "sha256": "d750e1a5dd96f4aba3a9cf5a9e6ab5b8520c6171e0cbdaf88fecd99f87a2aa0a"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/scripts/auditor.py",
+      "bytes": 46130,
+      "sha256": "78b18d935f98cd4e748a08ee06cc0f77916725041278cbc584e592382b9ae69d"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/scripts/drafting_auditor.py",
+      "bytes": 37668,
+      "sha256": "20a7534da779f0d0ac242a9101436a93fd35323862c1c8f8e3e9954ba0516844"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/scripts/drafting_fault_injection.py",
+      "bytes": 26315,
+      "sha256": "032655e9b967ab5f44b11ee253e5d96bad478370621ef9f2d28e68f1df22ca2d"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/scripts/fault_injection.py",
+      "bytes": 14278,
+      "sha256": "21db9a010d4921099a55f146b371b0e0fc18cb0dcc56cf1a5acdf9ab498f417c"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/scripts/independent_formulas.py",
+      "bytes": 12886,
+      "sha256": "fbd42ce985b43453bbf008dffbb95c110bdb0fcb16fcb4165122b8ef3438171d"
+    },
+    {
+      "path": "skills/mechanical-design-auditor/SKILL.md",
+      "bytes": 5098,
+      "sha256": "4c0b23f50733a7a00e4329477a243362bba320e9d528723874af7f18d15fcb44"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/01_views_sections_lines.md",
+      "bytes": 1662,
+      "sha256": "112bf791c79124b853310122627eec7e9d8f8afc8c51023c158b348e3a8b351f"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/02_dimensioning_datums.md",
+      "bytes": 1716,
+      "sha256": "fc4fffc2bb25528783bcd1865082f3826860cc3cd451304597f1ede0551ea295"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/03_tolerances_fits_roughness.md",
+      "bytes": 2283,
+      "sha256": "b74a1899a418179940899da0bf28dcb4a2171a43569c77ef08f26367de70c5ce"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/04_shaft_part_drawings.md",
+      "bytes": 3188,
+      "sha256": "5fd9cfc0dda07c203ef6f3e8909f0da0791f3336cde2817d778904577ce1fc76"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/05_gear_part_drawings.md",
+      "bytes": 2754,
+      "sha256": "3dd32828b90e09749a145e4b60f9cf698278cb4017d7369abd4d4b7d786b4dab"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/06_endcap_and_standard_parts.md",
+      "bytes": 1648,
+      "sha256": "a716dbd48029f44b368f1962665c3485f278e768183075e745743691d5c2d440"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/07_housing_base_and_cover.md",
+      "bytes": 2263,
+      "sha256": "4277a5c9da9718be3af77bbeea8f85b28399b788d3890503925ac0b6e30c0f75"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/08_reducer_assembly_drawing.md",
+      "bytes": 4041,
+      "sha256": "379db8e633d02010a96a3d7ed80adc10888b37497e8c7a115a89241cddd28be5"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/references/09_gb_standards_reconciliation.md",
+      "bytes": 3925,
+      "sha256": "9c7cf4d74d0141c44a1ffb982061bbd6e852cdc8270e5d092e582471d82ee7d3"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/rules/drafting_rules.json",
+      "bytes": 38240,
+      "sha256": "95fe7160066f2ef1fb284c6d9ceeef7200f804b05971af6660a0db1b0fa0e333"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/rules/rule_evaluator.py",
+      "bytes": 5436,
+      "sha256": "2b43cdca92b9d21f2ad426ef166153be4e77dd8a6bbddf41a69446a1cb7ab98e"
+    },
+    {
+      "path": "skills/mechanical-drafting-expert/SKILL.md",
+      "bytes": 4129,
+      "sha256": "60e9a6aaa3f4ee3500f408f0822ffec432d7e8999819565c261cfde981b75324"
+    },
+    {
+      "path": "start_workbench.ps1",
+      "bytes": 5169,
+      "sha256": "f3884be3a40daf3188d27639025628e55cdb3d3681bc4dacbb11c3bd5f71cec6"
+    },
+    {
+      "path": "start_workbench.sh",
+      "bytes": 601,
+      "sha256": "dfea26ef790bbd208d7d01a1bf30677453d95683dd19a8da04d5e7d0bbbbc5d0"
+    },
+    {
+      "path": "tests/drawing/test_drafting_knowledge_rules.py",
+      "bytes": 5904,
+      "sha256": "b9b7ce76a075a6795a6b7ed4f8ab893c441b6d03ef964aa23c14ff6058f1d2d8"
+    },
+    {
+      "path": "tests/test_workbench_v11_smoke.py",
+      "bytes": 3491,
+      "sha256": "7f9cafb7a55e675aca989228e0ae829cec6fe0ee27c4a5548bbcf7b557ccc349"
+    },
+    {
+      "path": "training/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "training/assembly_lab/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "training/assembly_lab/nx_constrained_assembly.py",
+      "bytes": 12697,
+      "sha256": "b000f725f1a85bc90660823d53222e6e3a067d21b7e20de07d8df858c86adfc6"
+    },
+    {
+      "path": "training/assembly_lab/verify_assembly_5checks.py",
+      "bytes": 5424,
+      "sha256": "5eb618aaf40a112fda870843a55dc7989925bb1548c5bb4d8fb9845d5b60509b"
+    },
+    {
+      "path": "training/drafting_lab/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "training/drafting_lab/assembly_sections.py",
+      "bytes": 11792,
+      "sha256": "2ff26d1384d3baca315cc3cb97de4608c84c0d4fcecfb9f7d2b57a48d1605a88"
+    },
+    {
+      "path": "training/drafting_lab/autocad_paths.py",
+      "bytes": 860,
+      "sha256": "b983ae12bffd385636c261f7931bd98fce277ebd51d909fe53942ac6b0d98b63"
+    },
+    {
+      "path": "training/drafting_lab/check_stage5c.py",
+      "bytes": 4194,
+      "sha256": "9efc762a23864a7207f731c20d03b1017072425de6317e50d3bc19cc43e4c4d8"
+    },
+    {
+      "path": "training/drafting_lab/dwg_pdf_export.py",
+      "bytes": 7517,
+      "sha256": "ffd36483605292985778f8d63061c93aa4ed4d313cc07e3d9ab88a38737a0c77"
+    },
+    {
+      "path": "training/drafting_lab/gb_dwt_composer.py",
+      "bytes": 18705,
+      "sha256": "84169f75afc8c0d3110ad79e4f18c6a84458b82fe2edcf5cd1f5e551021a2590"
+    },
+    {
+      "path": "training/drafting_lab/gb_layout_engine.py",
+      "bytes": 10529,
+      "sha256": "31e86defe2b04d478722996adaab50e6adecf635de94ba60be83113fabb04499"
+    },
+    {
+      "path": "training/drafting_lab/gb_section_composer.py",
+      "bytes": 37966,
+      "sha256": "27e08bd1eb9119693881f709a3ed28e6c2871066a195553c06d946be9521af1c"
+    },
+    {
+      "path": "training/drafting_lab/generate_5c_pack.py",
+      "bytes": 9132,
+      "sha256": "224b2bc36e1489ea19001f61dd52c94289a6572e830936bd9cdb86fc99952520"
+    },
+    {
+      "path": "training/drafting_lab/nx_project_views.py",
+      "bytes": 3592,
+      "sha256": "4c88c2b72beb8b0001212c2cf4c734a0745cb0c1b66c3331def8360d2a79d41b"
+    },
+    {
+      "path": "training/drafting_lab/nx_section_views.py",
+      "bytes": 4130,
+      "sha256": "5f73422b0c37868c5d52949549b1458804ce0898fb96bb532fac6dc74bc34e3a"
+    },
+    {
+      "path": "training/drafting_lab/reducer_part_composers.py",
+      "bytes": 32200,
+      "sha256": "7524d6f2dc1a1eb2449d7e31a81229da7de9274a4ddfc9eb3874778cf20532e7"
+    },
+    {
+      "path": "training/drafting_lab/verify_drawing_template.py",
+      "bytes": 8698,
+      "sha256": "ff0abcff0d352bb5c34a8a38e6aec97deb3c6360e2a2b9eaa36291b267e6260f"
+    },
+    {
+      "path": "training/templates/CAD新模板全/A0_新.dwt",
+      "bytes": 52226,
+      "sha256": "130c07afb9222993efcfdc97525cb341213fd99cd85f9a0de06d856a4faf0be6"
+    },
+    {
+      "path": "training/templates/CAD新模板全/A1_新.dwt",
+      "bytes": 52257,
+      "sha256": "fbeea1e51bac3f084c99800d5f18b2757c5ed5223a85b6b957a593e228c69267"
+    },
+    {
+      "path": "training/templates/CAD新模板全/A2_新.dwt",
+      "bytes": 52451,
+      "sha256": "ca6b18bac5a12cfc4f2efa1289d065c15e5e5129721b6685cb7012d5cb9642d5"
+    },
+    {
+      "path": "training/templates/CAD新模板全/A3_新.dwt",
+      "bytes": 53347,
+      "sha256": "c30c30fd12c04bc94bef0b8b8d22b66c0ffea9a795a5ddc429053c3a50aa4fa7"
+    },
+    {
+      "path": "training/templates/CAD新模板全/A4_新.dwt",
+      "bytes": 52995,
+      "sha256": "f61983b08eb274f449cbcd7694f240ca51405c6149eb68e7fb9340eb6babf22e"
+    },
+    {
+      "path": "training/templates/CAD新模板全/B0_新.DWT",
+      "bytes": 52226,
+      "sha256": "1e611c52abf036ffaa03ce9d202c2a9b42e6642c9fa1d77b19806dda938ae27b"
+    },
+    {
+      "path": "training/templates/CAD新模板全/B1_新.dwt",
+      "bytes": 52419,
+      "sha256": "3d34e04f978b631d37a5dff723cfa3d9fd86e1d2ce529b97a81ae8c868c582af"
+    },
+    {
+      "path": "training/templates/CAD新模板全/B2_新.dwt",
+      "bytes": 52354,
+      "sha256": "2a499c92b31a8e614812d19de43cb644c0541e5843ac5a821b9e75471452cc18"
+    },
+    {
+      "path": "training/templates/CAD新模板全/B3_新.dwt",
+      "bytes": 52482,
+      "sha256": "aee7bd65f600a41da0b7139e23374ba4e35f0f2a50e2a3b6e02eb321297c3142"
+    },
+    {
+      "path": "training/templates/CAD新模板全/B4.dwt",
+      "bytes": 52803,
+      "sha256": "aec47dba2e4a9585478367451a90b5aa4a0173940251485eb429c03bcf855008"
+    },
+    {
+      "path": "training/templates/TEMPLATE_SPEC.json",
+      "bytes": 251510,
+      "sha256": "76bedb500732e065e7d612c5381dcec5c86aed8a8acddfb69c55824db6ad0995"
+    },
+    {
+      "path": "启动工作台.bat",
+      "bytes": 126,
+      "sha256": "ea4233bca28f53ea891777fd13ad5c7aa0245d56627fb4308d8396e9ce703211"
+    }
+  ]
+}

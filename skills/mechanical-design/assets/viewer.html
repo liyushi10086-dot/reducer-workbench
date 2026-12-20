@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双级传动 · 装配检查</title>
+<style>*{box-sizing:border-box}body{margin:0;color:#14304a;font:15px system-ui,"Microsoft YaHei";background:radial-gradient(ellipse at center,#fff,#dbe5ec);overflow:hidden}canvas{width:100vw;height:100vh;display:block;touch-action:none;cursor:grab}aside,footer{position:fixed;left:4vw;pointer-events:none}aside{top:5vh}footer{bottom:5vh;line-height:2}h1{font-size:clamp(20px,3vw,33px);margin:8px 0}small{letter-spacing:3px;color:#49738d}nav{position:fixed;right:4vw;top:6vh;display:grid;gap:6px}button{font:inherit;color:inherit;border:1px solid #c4d4dd;background:#ffffffdf;border-radius:8px;padding:9px 16px;cursor:pointer}button.on{background:#174662;color:white}b{color:#a15b20}#info{background:#ffffffb0;padding:5px 12px;border-radius:6px}@media(max-width:680px){nav{top:auto;bottom:3vh;left:4vw;display:flex;flex-wrap:wrap}button{font-size:12px;padding:6px}footer{bottom:16vh;font-size:12px}}</style>
+<canvas></canvas><aside><small>AutoLab Studio　/　NX 12</small><h1>二级圆柱齿轮减速器</h1><span id="info"></span></aside>
+<nav><button class="on">传动组件</button><button>去上盖</button><button>完整装配</button><button>齿轮与齿轮轴</button><button>键与轴肩</button><button>箱体与附件</button><button>轴向观察</button><button>复位</button></nav>
+<footer><b>● 齿轮轴与小齿轮</b>　● 大齿轮　<span style="color:#50796c">● 轴承</span>　<span style='color:#b74a13'>● 平键</span><br>拖动旋转　滚轮缩放　·　课程试验模型，未放行</footer>
+<script>
+const data=__DATA__,c=document.querySelector("canvas"),gl=c.getContext("webgl",{antialias:true,preserveDrawingBuffer:true}),info=document.querySelector("#info");
+if(!gl){info.textContent="需启用 WebGL";throw Error("WebGL unavailable")}
+const program=gl.createProgram();
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+shader(gl.VERTEX_SHADER,`attribute vec3 p,n;uniform vec2 angle,scale;varying vec3 N;
+vec3 rotate(vec3 a){float x=angle.x,y=angle.y;vec3 b=vec3(a.x*cos(x)+a.z*sin(x),a.y,-a.x*sin(x)+a.z*cos(x));return vec3(b.x,b.y*cos(y)-b.z*sin(y),b.y*sin(y)+b.z*cos(y));}
+void main(){vec3 q=rotate(p);gl_Position=vec4(q.xy*scale,-q.z/1500.,1.);N=rotate(n);}`);
+shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N;uniform vec3 color;
+void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;vec3 l=normalize(vec3(-.5,.8,.65));float diff=max(0.,dot(n,l));float spec=pow(max(0.,dot(n,normalize(l+vec3(0.,0.,1.)))),32.);gl_FragColor=vec4(color*(.43+.65*diff+.13*n.y)+.38*spec,1.);}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const loc=k=>gl.getUniformLocation(program,k),attrib=(k,o)=>{let i=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,o)};
+for(let m of data.parts){let raw=atob(m.bin),buf=Uint8Array.from(raw,x=>x.charCodeAt(0));m.buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);gl.bufferData(gl.ARRAY_BUFFER,buf,gl.STATIC_DRAW);m.count=buf.length/24}
+let x=-.46,y=.64,z=1,mode=0;
+const buttons=[...document.querySelectorAll("button")];
+function draw(){let w=c.width,h=c.height,k=Math.min(w,h)*z/data.span;gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(loc('angle'),x,y);gl.uniform2f(loc('scale'),k/w,k/h);
+for(let m of data.parts){const drive=['shaft','bearing','gear','sleeve','ring','key'].includes(m.type);
+if(mode===0&&!drive||mode===1&&['housing_cover','bolt','nut','washer','vent','end_caps'].includes(m.name)||mode===1&&['bolt','nut','washer','vent','end_cap'].includes(m.type)||mode===3&&m.type!=='gear'&&m.name!=='high_speed_shaft'||mode===4&&!['key','shaft','ring'].includes(m.type)||mode===5&&drive)continue;
+gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);attrib('p',0);attrib('n',12);gl.uniform3fv(loc('color'),m.color);gl.drawArrays(gl.TRIANGLES,0,m.count)}
+info.textContent=data.label;buttons.forEach((b,i)=>b.classList.toggle('on',i===mode))}
+buttons.forEach((b,i)=>b.onclick=()=>{if(i<6)mode=i;if(i===6){x=y=0;mode=0}if(i===7){mode=0;x=-.46;y=.64;z=1}draw()});
+c.onpointerdown=e=>c.setPointerCapture(e.pointerId);c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){x+=e.movementX*.008;y+=e.movementY*.008;draw()}};c.onwheel=e=>{z=Math.max(.4,Math.min(5,z*Math.exp(-e.deltaY*.001)));draw()};
+onresize=()=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;draw()};onresize();
+</script></html>

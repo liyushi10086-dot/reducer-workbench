@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reducer-course-design-workbench"
+version = "1.1.0"
+description = "Mechanical Reducer Course-Design Workbench v1.1 with GB/T 5C Drafting, Independent Auditor, and Red-Team Checklist"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

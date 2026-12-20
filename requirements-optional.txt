@@ -1,0 +1,4 @@
+# Optional extras for image OCR task intake and OpenCASCADE 3D STEP inspection
+rapidocr-onnxruntime>=1.2.0
+opencv-python>=4.9.0
+cadquery-ocp-novtk>=7.7.0

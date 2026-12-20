@@ -1,0 +1,3 @@
+interface:
+  display_name: "机械课程设计 · 二级减速器"
+  short_description: "从任务书批量计算、生成 NX 装配与工程图并回读校核"

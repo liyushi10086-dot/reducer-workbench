@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二级圆柱齿轮减速器课程设计一键工作台 (v1.1)</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --border: #dce3ee;
+      --text: #162033;
+      --muted: #5b6880;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(120deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, .18);
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    header .sub { font-size: 12px; opacity: .82; margin-top: 2px; }
+    .env-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255,255,255,.15);
+    }
+    .badge.ok { background: #16a34a; color: #fff; }
+    .badge.warn { background: #d97706; color: #fff; }
+    .container {
+      max-width: 1440px;
+      margin: 20px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 1024px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, .04);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .dropzone {
+      border: 2px dashed #93c5fd;
+      border-radius: 10px;
+      background: #eff6ff;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: .15s;
+      margin-bottom: 12px;
+    }
+    .dropzone:hover, .dropzone.drag { background: #dbeafe; border-color: var(--primary); }
+    .dropzone p { margin: 4px 0; font-size: 13px; color: var(--muted); }
+    .notice {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .notice.ok { background: var(--ok-bg); color: var(--ok); display: block; }
+    .notice.err { background: var(--err-bg); color: var(--err); display: block; }
+    .notice.warn { background: var(--warn-bg); color: var(--warn); display: block; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .container > div, .field, fieldset { min-width: 0; }
+    fieldset { border: 0; margin: 0; padding: 0; }
+    .notice, .score-box, td, .thumb, .hint { overflow-wrap: anywhere; }
+    .hint { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+    .dropzone[aria-busy="true"], .btn:disabled { cursor: wait; opacity: .65; }
+    .history-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .history-scroll { max-height: 340px; overflow: auto; }
+    .history-scroll th { position: sticky; top: 0; }
+    .history-scroll button, .history-scroll a {
+      font: inherit; color: var(--primary); cursor: pointer; background: none;
+      border: 0; padding: 4px 0; text-align: left; overflow-wrap: anywhere;
+    }
+    .history-scroll button:hover { text-decoration: underline; }
+    .history-scroll tr[aria-current="true"] { background: #eff6ff; }
+    .history-scroll small { display: block; color: var(--muted); }
+    @media (max-width: 620px) {
+      .container { padding: 0 10px; gap: 0; }
+      .card { padding: 14px; }
+      .grid2.results { grid-template-columns: 1fr; }
+      .history-scroll :is(td, th) { padding: 6px 4px; }
+    }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    input.missing-hl, select.missing-hl { border: 2px solid var(--err); background: #fef2f2; }
+    .field { margin-bottom: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { width: 100%; background: var(--primary); color: #fff; margin-top: 6px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-sec { background: #e2e8f0; color: var(--text); font-size: 13px; padding: 8px 12px; }
+    .btn-ok { background: var(--ok); color: #fff; font-size: 13px; padding: 8px 14px; }
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 900px) { .stepper { grid-template-columns: repeat(3, 1fr); } }
+    .step {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      background: #f8fafc;
+      color: var(--muted);
+    }
+    .step.active { border-color: var(--primary); background: #eff6ff; color: var(--primary); font-weight: 700; }
+    .step.done { border-color: #86efac; background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+    .score-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .score-num { font-size: 28px; font-weight: 800; }
+    .score-num.pass { color: var(--ok); }
+    .score-num.fail { color: var(--err); }
+    .score-num.preview { font-size: 17px; color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .thumb {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+    .thumb img { width: 100%; height: 150px; object-fit: contain; background: #fff; }
+    .thumb span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+    pre.log {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .8);
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+    .modal.show { display: flex; }
+    .modal img { max-width: 95vw; max-height: 92vh; background: #fff; border-radius: 8px; }
+    .tabs {
+      max-width: 1440px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .wide-wrap { max-width: 1440px; margin: 16px auto; padding: 0 20px; }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .preset-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--primary);
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .preset-btn:hover { background: #dbeafe; }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .chk-row:hover { background: #f8fafc; }
+    .chk-row input[type="checkbox"] { width: auto; margin-top: 3px; }
+    .chk-row.done span { text-decoration: line-through; color: var(--muted); }
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .progress-bar > div { height: 100%; background: var(--ok); transition: width .2s; }
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px;
+      min-height: 120px;
+      resize: vertical;
+    }
+    .issue-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      font-size: 13px;
+      border-left: 4px solid var(--err);
+      background: var(--err-bg);
+    }
+    .issue-item.warning { border-left-color: var(--warn); background: var(--warn-bg); }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .skill-grid { grid-template-columns: 1fr; } }
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .skill-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--primary); }
+    .skill-card p { margin: 0; font-size: 13px; color: var(--text); }
+    pre.prompt-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 360px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>二级圆柱齿轮减速器课程设计一键工作台</h1>
+      <div class="sub">Mechanical Design Skill v1.1 · 一键课程设计 + 国标5C工程图 + 独立10域验收 + 红队自查工作台</div>
+    </div>
+    <div class="env-badges" id="envBadges">
+      <span class="badge">正在检测本机环境...</span>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tabBtn-workbench" onclick="switchTab('workbench')">一键课程设计工作台</button>
+    <button class="tab-btn" id="tabBtn-v11-audit" onclick="switchTab('v11-audit')">v1.1 红队自查与国标快检</button>
+    <button class="tab-btn" id="tabBtn-skills" onclick="switchTab('skills')">AI Agent 技能中心</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-workbench">
+  <div class="container">
+    <div>
+      <div class="card">
+        <h2>1. 拖入任务书（可选）或直接填参数</h2>
+        <div id="envAutoNotice" class="notice" role="status"></div>
+        <div class="preset-bar" id="presetBar"></div>
+        <div class="dropzone" id="dropzone">
+          <strong>点击选择或拖入课程设计任务书</strong>
+          <p>支持 .docx / .pdf / .png / .jpg / .md / .txt / .json</p>
+          <input type="file" id="fileInput" style="display:none" accept=".docx,.pdf,.png,.jpg,.jpeg,.md,.txt,.json" />
+        </div>
+        <div id="intakeNotice" class="notice" role="status"></div>
+
+        <fieldset id="taskFields">
+        <div class="grid2">
+          <div class="field">
+            <label>运输带拉力 F (N) *</label>
+            <input type="number" id="belt_force_N" value="2350" step="10" />
+          </div>
+          <div class="field">
+            <label>运输带速度 v (m/s) *</label>
+            <input type="number" id="belt_speed_ms" value="1.32" step="0.01" />
+          </div>
+          <div class="field">
+            <label>滚筒直径 D (mm) *</label>
+            <input type="number" id="drum_diameter_mm" value="310" step="1" />
+          </div>
+          <div class="field">
+            <label>设计寿命 Lh (小时)</label>
+            <input type="number" id="service_life_h" value="28800" step="500" />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>齿轮类型 *</label>
+            <select id="gear_type" onchange="toggleFields()">
+              <option value="" disabled>请选择齿轮类型</option>
+              <option value="helical" selected>斜齿圆柱齿轮 (helical)</option>
+              <option value="spur">直齿圆柱齿轮 (spur)</option>
+            </select>
+          </div>
+          <div class="field" id="helixWrap">
+            <label>初选螺旋角 β (°)</label>
+            <input type="number" id="helix_angle_deg" value="12" step="0.5" min="8" max="20" />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>前级传动方案</label>
+            <select id="front_drive" onchange="toggleFields()">
+              <option value="direct">联轴器直联 (direct)</option>
+              <option value="vbelt">前置 V 带传动 (vbelt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>材料组合预设</label>
+            <select id="matPreset" aria-describedby="materialHint">
+              <option value="40Cr_45">常规：小轮40Cr调质 / 大轮45钢正火</option>
+              <option value="20CrMnTi_40Cr">重载：小轮20CrMnTi渗碳 / 大轮40Cr调质</option>
+              <option value="45_45">经济：小轮45钢调质 / 大轮45钢正火</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="hint" id="materialHint" hidden></p>
+        <div class="grid2" id="vbeltWrap" style="display:none">
+          <div class="field">
+            <label>V 带传动比 i_v</label>
+            <input type="number" id="i_vbelt" value="2.2" step="0.1" min="1.5" max="5" />
+          </div>
+          <div class="field">
+            <label>工况系数 KA</label>
+            <input type="number" id="vbelt_KA" value="1.1" step="0.05" min="0" max="3" />
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>允许转速误差 (%)</label>
+            <input type="number" id="speed_error_pct" value="5.0" step="0.5" />
+          </div>
+          <div class="field">
+            <label>总中心距上限 (mm，可空)</label>
+            <input type="number" id="center_sum_mm" placeholder="不限制" step="5" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>生成模式</label>
+          <select id="mode">
+            <option value="nx">完整模式（NX 12三维 + AutoCAD 5C工程图 + 说明书 + 独立验收，约5分钟）</option>
+            <option value="docs">极速预演模式（仅机械计算 + Word/PDF/Excel说明书，约5秒）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>项目编号（可空，自动生成）</label>
+          <input type="text" id="case_id" placeholder="例如 MY_REDUCER_01" />
+        </div>
+
+        </fieldset>
+        <div id="formNotice" class="notice" role="alert"></div>
+        <button class="btn btn-primary" id="btnRun" onclick="startGenerate()">一键生成全套课程设计</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h2>2. 执行进度与独立验收结果</h2>
+        <div id="jobNotice" class="notice" role="status"></div>
+        <div class="stepper" id="stepper">
+          <div class="step">1. 参数核验</div>
+          <div class="step">2. 机械计算</div>
+          <div class="step">3. NX 12建模</div>
+          <div class="step">4. 5C工程图</div>
+          <div class="step">5. 说明书</div>
+          <div class="step">6. 独立验收</div>
+        </div>
+
+        <div id="resultArea" style="display:none">
+          <div class="score-box">
+            <div>
+              <div style="font-size:13px;color:var(--muted)" id="jobMeta">-</div>
+              <div class="score-num" id="scoreText" role="status">-</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-sec" onclick="openFolder()">打开交付文件夹</button>
+              <a class="btn btn-ok" id="btnZip" href="#" target="_blank">一键打包下载 ZIP</a>
+              <a class="btn btn-sec" id="btnPdf" href="#" target="_blank" style="display:none">查看 PDF 说明书</a>
+            </div>
+          </div>
+
+          <div class="grid2 results" style="margin-bottom:12px">
+            <div>
+              <h3 style="font-size:14px;margin:6px 0">关键设计参数速览</h3>
+              <table id="metricsTable"></table>
+            </div>
+            <div>
+              <h3 style="font-size:14px;margin:6px 0">独立 10 域验收评分</h3>
+              <table id="auditTable"></table>
+            </div>
+          </div>
+
+          <div id="galleryWrap" style="display:none;margin-bottom:12px">
+            <h3 style="font-size:14px;margin:6px 0">国标 5C 工程图预览（点击放大）</h3>
+            <div class="gallery" id="gallery"></div>
+          </div>
+
+          <details id="mutationPanel" style="margin-bottom:10px">
+            <summary style="cursor:pointer;font-weight:600;font-size:13px">中途改参一键联动重算</summary>
+            <div class="grid2" style="margin-top:8px">
+              <div class="field"><label>新拉力 F (N)</label><input type="number" id="mut_F" placeholder="不变可留空" /></div>
+              <div class="field"><label>新带速 v (m/s)</label><input type="number" id="mut_v" step="any" placeholder="不变可留空" /></div>
+              <div class="field"><label>新滚筒直径 D (mm)</label><input type="number" id="mut_D" step="any" placeholder="不变可留空" /></div>
+              <div class="field"><label>新寿命 Lh (h)</label><input type="number" id="mut_Lh" placeholder="不变可留空" /></div>
+              <div class="field"><label>新螺旋角 β (°，斜齿)</label><input type="number" id="mut_beta" step="any" min="8" max="20" placeholder="不变可留空" /></div>
+              <div class="field"><label>新工况系数 KA（V 带）</label><input type="number" id="mut_KA" step="any" max="3" placeholder="不变可留空" /></div>
+            </div>
+            <div class="field">
+              <label>重算模式</label>
+              <select id="mut_mode">
+                <option value="">沿用原任务模式</option>
+                <option value="calc">仅机械计算</option>
+                <option value="docs">极速预演（计算与说明书）</option>
+                <option value="nx">完整模式（含独立验收）</option>
+              </select>
+            </div>
+            <div id="mutationNotice" class="notice" role="alert"></div>
+            <button class="btn btn-sec" id="btnMutate" onclick="runMutation()">按新参数联动重算</button>
+          </details>
+        </div>
+
+        <details>
+          <summary style="cursor:pointer;font-size:12px;color:var(--muted)">查看实时运行日志</summary>
+          <pre class="log" id="logBox">等待启动任务...</pre>
+        </details>
+      </div>
+      <div class="card">
+        <div class="history-head">
+          <h2>3. 历史任务</h2>
+          <button class="btn btn-sec" id="btnRefreshHistory" onclick="loadHistory()">刷新</button>
+        </div>
+        <p class="hint">点击项目编号查看进度、验收结果和交付文件。</p>
+        <div id="historyNotice" class="notice" role="status"></div>
+        <div class="history-scroll">
+          <table>
+            <thead><tr><th>项目编号</th><th>模式</th><th>状态</th><th>耗时</th><th>下载</th></tr></thead>
+            <tbody id="historyList"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="tab-pane" id="tab-v11-audit">
+    <div class="wide-wrap">
+      <div class="card">
+        <h2>国标 / BOM / 技术要求一键快检</h2>
+        <p class="hint">粘贴 BOM 行、配合标注、表面粗糙度总注或 MTEXT 堆叠偏差字符串，立即按 v1.1 规则库执行确定性检查。</p>
+        <textarea id="qcInput" placeholder="例如：&#10;全螺纹六角头螺栓 GB/T 5783-2025&#10;其余 Ra 12.5 (√)&#10;58{\H0.72x;\S0^ -0.2;}"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn btn-ok" onclick="runQuickCheck()">立即快检</button>
+          <button class="btn btn-sec" onclick="fillQcSample('bad')">填入典型错误样例</button>
+          <button class="btn btn-sec" onclick="fillQcSample('good')">填入规范正确样例</button>
+        </div>
+        <div id="qcResult" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <div class="history-head">
+          <h2>v1.1 七大维度红队对抗自查清单</h2>
+          <button class="btn btn-sec" onclick="resetChecklist()">重置勾选</button>
+        </div>
+        <p class="hint" id="chkProgressText">已完成 0 / 0 项（勾选进度自动保存在本机浏览器）</p>
+        <div class="progress-bar"><div id="chkProgressFill" style="width:0%"></div></div>
+        <div id="checklistArea"></div>
+      </div>
+
+      <div class="card">
+        <h2>2020–2025 现行国家标准对照速查表</h2>
+        <div style="overflow:auto">
+          <table id="gbTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-skills">
+    <div class="wide-wrap">
+      <div class="card">
+        <h2>Mechanical Design Skills v1.1 技能套件</h2>
+        <p class="hint" id="rulesMetaText">正在加载规则库元数据…</p>
+        <div class="skill-grid" id="skillGrid"></div>
+        <div style="margin-top:12px">
+          <label>一键安装至 Codex / 本地 Agent 技能目录（PowerShell）</label>
+          <pre class="log" style="margin:4px 0">powershell -NoProfile -ExecutionPolicy Bypass -File .\install_skills.ps1</pre>
+        </div>
+      </div>
+      <div class="card">
+        <div class="history-head">
+          <h2>分流式 / 非标减速器 AI 实战提示词模板</h2>
+          <button class="btn btn-ok" onclick="copySplitPrompt()">一键复制提示词</button>
+        </div>
+        <p class="hint">对于一键脚本尚未内置的构型（如分流式双路斜齿、定制学校要求），安装 v1.1 Skill 后将此提示词发送给 Codex 或 Antigravity。</p>
+        <div id="copyNotice" class="notice" role="status"></div>
+        <pre class="prompt-box" id="splitPromptBox">正在加载提示词模板…</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="imgModal" onclick="this.classList.remove('show')">
+    <img id="modalImg" src="" alt="工程图放大预览" />
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const materials = {
+      '40Cr_45': { pinion_material: '40Cr_调质', gear_material: '45钢_正火', shaft_material: '40Cr_调质' },
+      '20CrMnTi_40Cr': { pinion_material: '20CrMnTi_渗碳淬火', gear_material: '40Cr_调质', shaft_material: '20CrMnTi_渗碳淬火' },
+      '45_45': { pinion_material: '45钢_调质', gear_material: '45钢_正火', shaft_material: '45钢_调质' },
+    };
+    const mutationFields = {
+      mut_F: 'belt_force_N', mut_v: 'belt_speed_ms', mut_D: 'drum_diameter_mm',
+      mut_Lh: 'service_life_h', mut_beta: 'helix_angle_deg', mut_KA: 'vbelt_KA',
+    };
+    const coreFields = ['belt_force_N', 'belt_speed_ms', 'drum_diameter_mm', 'gear_type'];
+    let intake = { inputs: {}, limits: {}, metadata: {} };
+    let currentJobId = null;
+    let pollTimer, viewVersion = 0, historyVersion = 0;
+    let uploading = false, submitting = false, tracking = false;
+
+    function notice(id, type = '', message = '') {
+      $(id).className = 'notice ' + type;
+      $(id).textContent = message;
+    }
+
+    function updateButtons() {
+      $('btnRun').disabled = uploading || submitting || tracking;
+      $('btnMutate').disabled = submitting || tracking;
+      $('taskFields').disabled = uploading;
+      $('fileInput').disabled = uploading;
+      $('dropzone').setAttribute('aria-busy', uploading);
+      $('historyList').querySelectorAll('button').forEach(b => b.disabled = submitting);
+    }
+
+    async function request(url, options) {
+      const r = await fetch(url, options);
+      const data = await r.json().catch(() => null);
+      if (!r.ok) {
+        const detail = data?.detail;
+        const reason = Array.isArray(detail) ? detail.map(e => e.msg).join('；') : detail;
+        throw new Error(reason || `服务器返回 HTTP ${r.status}`);
+      }
+      if (data === null) throw new Error('服务器未返回有效数据');
+      return data;
+    }
+
+    function postJson(url, body) {
+      return request(url, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+    }
+
+    function toggleFields() {
+      $('helixWrap').style.display = $('gear_type').value === 'helical' ? 'block' : 'none';
+      $('vbeltWrap').style.display = $('front_drive').value === 'vbelt' ? 'grid' : 'none';
+    }
+
+    function element(tag, content) {
+      const el = document.createElement(tag);
+      el.textContent = content;
+      return el;
+    }
+
+    async function loadEnv() {
+      try {
+        const env = await request('/api/env');
+        const badges = [['Python .venv', env.venv_ok], ['NX 12', env.nx12_ok], ['AutoCAD 2018', env.autocad_ok]];
+        $('envBadges').replaceChildren(...badges.map(([name, ok]) => {
+          const badge = element('span', name + (ok ? ' 就绪' : ' 未检测到'));
+          badge.className = 'badge ' + (ok ? 'ok' : 'warn');
+          return badge;
+        }));
+        if (!env.nx12_ok || !env.autocad_ok) {
+          $('mode').value = 'docs';
+          notice('envAutoNotice', 'warn', '未检测到 NX 12 / AutoCAD 2018：已自动切换为【极速预演模式】，无需安装任何 CAD 软件，5 秒即可输出全套计算书 Word/PDF/Excel 与 BOM！');
+        } else {
+          notice('envAutoNotice');
+        }
+      } catch (err) {
+        $('envBadges').textContent = '环境检测失败，请检查本地服务';
+      }
+    }
+
+    function switchTab(name) {
+      for (const t of ['workbench', 'v11-audit', 'skills']) {
+        $('tab-' + t).classList.toggle('active', t === name);
+        $('tabBtn-' + t).classList.toggle('active', t === name);
+      }
+    }
+
+    async function loadPresets() {
+      try {
+        const presets = await request('/api/presets');
+        const bar = $('presetBar');
+        bar.replaceChildren(...presets.map(p => {
+          const btn = element('button', p.label);
+          btn.type = 'button';
+          btn.className = 'preset-btn';
+          btn.title = p.summary;
+          btn.onclick = () => {
+            applyIntake({ status: 'READY', job: { id: p.case_id, inputs: p.inputs, limits: p.limits } });
+            notice('intakeNotice', 'ok', `已加载「${p.label}」：${p.summary}`);
+          };
+          return btn;
+        }));
+      } catch (_) {}
+    }
+
+    const CHK_KEY = 'reducer_wb_v11_checklist';
+    let v11Checklist = [];
+
+    function renderChecklistProgress() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch (_) {}
+      const total = v11Checklist.reduce((acc, d) => acc + d.items.length, 0);
+      const done = v11Checklist.reduce((acc, d) => acc + d.items.filter(it => saved[it.id]).length, 0);
+      $('chkProgressText').textContent = `已完成 ${done} / ${total} 项（勾选进度自动保存在本机浏览器）`;
+      $('chkProgressFill').style.width = total ? `${Math.round(done * 100 / total)}%` : '0%';
+    }
+
+    function resetChecklist() {
+      try { localStorage.removeItem(CHK_KEY); } catch (_) {}
+      $('checklistArea').querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        cb.closest('.chk-row').classList.remove('done');
+      });
+      renderChecklistProgress();
+    }
+
+    async function loadV11Knowledge() {
+      try {
+        const data = await request('/api/v11/knowledge');
+        v11Checklist = data.checklist_domains || [];
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch (_) {}
+        const area = $('checklistArea');
+        area.replaceChildren();
+        for (const dom of v11Checklist) {
+          const h = element('h3', dom.domain);
+          h.style.cssText = 'font-size:14px;margin:12px 0 4px;color:var(--primary);';
+          area.append(h);
+          for (const it of dom.items) {
+            const lab = document.createElement('label');
+            lab.className = 'chk-row' + (saved[it.id] ? ' done' : '');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = !!saved[it.id];
+            cb.onchange = () => {
+              let cur = {};
+              try { cur = JSON.parse(localStorage.getItem(CHK_KEY) || '{}'); } catch (_) {}
+              cur[it.id] = cb.checked;
+              try { localStorage.setItem(CHK_KEY, JSON.stringify(cur)); } catch (_) {}
+              lab.classList.toggle('done', cb.checked);
+              renderChecklistProgress();
+            };
+            lab.append(cb, element('span', it.text));
+            area.append(lab);
+          }
+        }
+        renderChecklistProgress();
+
+        const gbTable = $('gbTable');
+        gbTable.replaceChildren();
+        row(gbTable, ['标准领域', '常见旧版号', '现行有效标准号', '工程核对要点'], 'th');
+        for (const r of (data.gb_standards || [])) {
+          row(gbTable, [r.domain, r.old_code, r.active_code, r.notes]);
+        }
+
+        $('rulesMetaText').textContent = `规则库版本：${data.rules?.version || '1.1.0'} · 可执行制图硬规则：${data.rules?.rule_count || 0} 条`;
+        const sg = $('skillGrid');
+        sg.replaceChildren(...(data.skills || []).map(sk => {
+          const card = document.createElement('div');
+          card.className = 'skill-card';
+          card.append(element('h3', `${sk.name} (${sk.version})`), element('p', sk.summary));
+          return card;
+        }));
+        $('splitPromptBox').textContent = data.split_power_prompt || '';
+      } catch (err) {
+        $('rulesMetaText').textContent = '加载 v1.1 知识库失败：' + err.message;
+      }
+    }
+
+    function fillQcSample(kind) {
+      if (kind === 'bad') {
+        $('qcInput').value = [
+          '六角头螺钉 M10×30 GB/T 5783-2016',
+          '滚动轴承 6207 配合 φ35 H7/k6',
+          '未注表面粗糙度：√(√)',
+          '键槽余厚 58{\\H0.72x;\\S0＾-0.2;}',
+        ].join('\n');
+      } else {
+        $('qcInput').value = [
+          '全螺纹六角头螺栓 M10×30 GB/T 5783-2025',
+          '滚动轴承内圈轴颈 φ35 k6，外圈座孔 φ72 H7',
+          '其余 Ra 12.5 (√)',
+          '键槽余厚 58{\\H0.72x;\\S0^ -0.2;}',
+        ].join('\n');
+      }
+    }
+
+    async function runQuickCheck() {
+      const box = $('qcResult');
+      box.replaceChildren();
+      try {
+        const res = await postJson('/api/v11/quick-check', { text: $('qcInput').value });
+        if (res.passed) {
+          const okDiv = element('div', `✅ 全部 ${res.checked_rules.length} 项快检通过，未发现违规。`);
+          okDiv.className = 'notice ok';
+          okDiv.style.display = 'block';
+          box.append(okDiv);
+          return;
+        }
+        const sumDiv = element('div', `发现 ${res.issue_count} 处待修正问题：`);
+        sumDiv.className = 'notice err';
+        sumDiv.style.display = 'block';
+        box.append(sumDiv);
+        for (const it of res.issues) {
+          const d = document.createElement('div');
+          d.className = 'issue-item' + (it.severity === 'warning' ? ' warning' : '');
+          const title = element('strong', `[${it.rule}] ${it.message}`);
+          const sug = element('div', '建议：' + it.suggestion);
+          sug.style.marginTop = '3px';
+          d.append(title, sug);
+          box.append(d);
+        }
+      } catch (err) {
+        const eDiv = element('div', '快检失败：' + err.message);
+        eDiv.className = 'notice err';
+        eDiv.style.display = 'block';
+        box.append(eDiv);
+      }
+    }
+
+    async function copySplitPrompt() {
+      try {
+        await navigator.clipboard.writeText($('splitPromptBox').textContent);
+        notice('copyNotice', 'ok', '已复制分流式 / 非标减速器 AI 实战提示词模板。');
+      } catch (_) {
+        notice('copyNotice', 'warn', '浏览器未授权剪贴板，请手动全选下方文本框复制。');
+      }
+    }
+
+    const dz = $('dropzone');
+    const fi = $('fileInput');
+    dz.onclick = ev => { if (ev.target !== fi && !uploading) fi.click(); };
+    dz.ondragover = ev => { ev.preventDefault(); dz.classList.add('drag'); };
+    dz.ondragleave = () => dz.classList.remove('drag');
+    dz.ondrop = ev => {
+      ev.preventDefault();
+      dz.classList.remove('drag');
+      if (ev.dataTransfer.files[0]) uploadTask(ev.dataTransfer.files[0]);
+    };
+    fi.onchange = () => { if (fi.files[0]) uploadTask(fi.files[0]); };
+
+    function markInvalid(el, invalid) {
+      el.classList.toggle('missing-hl', invalid);
+      el.setAttribute('aria-invalid', invalid);
+    }
+
+    document.querySelectorAll('.field input, .field select').forEach(el => {
+      if (!el.labels.length) el.previousElementSibling.htmlFor = el.id;
+      const optional = ['case_id', 'center_sum_mm'].includes(el.id) || el.id.startsWith('mut_');
+      el.addEventListener('input', () => {
+        const invalid = el.validity.badInput || el.validity.rangeUnderflow || el.validity.rangeOverflow ||
+          (!el.value && !optional) || (el.type === 'number' && el.valueAsNumber <= 0);
+        markInvalid(el, invalid);
+      });
+    });
+
+    function syncMaterials(inputs) {
+      const select = $('matPreset');
+      select.querySelector('[value="custom"]')?.remove();
+      const standard = materials['40Cr_45'];
+      const pinion = inputs.pinion_material ?? standard.pinion_material;
+      const actual = {
+        pinion_material: pinion,
+        gear_material: inputs.gear_material ?? standard.gear_material,
+        shaft_material: inputs.shaft_material ?? pinion,
+      };
+      const preset = Object.keys(materials).find(key =>
+        Object.entries(actual).every(([field, value]) => materials[key][field] === value));
+      if (!preset) {
+        const label = `任务书：小轮 ${pinion} / 大轮 ${actual.gear_material} / 轴 ${actual.shaft_material}`;
+        select.add(new Option(label, 'custom'));
+      }
+      select.value = preset || 'custom';
+      showMaterialHint();
+      return actual;
+    }
+
+    function showMaterialHint() {
+      const select = $('matPreset');
+      select.title = select.selectedOptions[0].textContent;
+      $('materialHint').hidden = select.value !== 'custom';
+      $('materialHint').textContent = select.value === 'custom' ? select.title : '';
+    }
+
+    $('matPreset').onchange = showMaterialHint;
+
+    function applyIntake(data) {
+      const job = data.job || data;
+      const inputs = job.inputs || data.extracted_inputs;
+      if (!inputs || !['READY', 'NEEDS_USER_CONFIRMATION'].includes(data.status)) {
+        throw new Error('未读取到任务参数，请检查任务书格式');
+      }
+      const limits = job.limits || data.limits || {};
+      const metadata = {};
+      for (const key of ['school_profile', 'description', 'source_text', 'ratios']) {
+        if (Object.hasOwn(job, key)) metadata[key] = job[key];
+        else if (Object.hasOwn(data, key)) metadata[key] = data[key];
+      }
+      intake = { inputs, limits, metadata, custom: syncMaterials(inputs) };
+      $('taskFields').querySelectorAll('.missing-hl').forEach(el => markInvalid(el, false));
+      // Reset optional fields on every upload so a prior task cannot supply their values.
+      const defaults = { service_life_h: 15000, helix_angle_deg: 12, front_drive: 'direct', i_vbelt: 2, vbelt_KA: 1.1 };
+      for (const key of [...coreFields, ...Object.keys(defaults)]) $(key).value = inputs[key] ?? defaults[key] ?? '';
+      $('speed_error_pct').value = limits.speed_error_pct ?? 5;
+      $('center_sum_mm').value = limits.center_sum_mm ?? '';
+      $('case_id').value = job.id ?? '';
+      const missing = new Map((data.must_confirm_from_user || []).map(x => [x.parameter, x.description || x.parameter]));
+      for (const key of coreFields) {
+        if (!$(key).value && !missing.has(key)) missing.set(key, $(key).labels[0].textContent);
+      }
+      for (const key of missing.keys()) {
+        const el = $(key);
+        if (el && $('taskFields').contains(el)) {
+          el.value = '';
+          markInvalid(el, true);
+        }
+      }
+      toggleFields();
+      if (missing.size) {
+        notice('intakeNotice', 'err', '请补填标红的任务参数：' + [...missing.values()].join('；'));
+      } else {
+        const defs = Object.keys(data.standard_defaults_applied || {});
+        notice('intakeNotice', 'ok', '任务书解析成功。' + (defs.length ? '已补齐默认项：' + defs.join('、') : '请核对参数。'));
+      }
+    }
+
+    async function uploadTask(file) {
+      if (uploading) return;
+      uploading = true;
+      updateButtons();
+      notice('formNotice');
+      notice('intakeNotice', 'warn', '正在解析任务书 ' + file.name);
+      try {
+        const form = new FormData();
+        form.append('file', file);
+        applyIntake(await request('/api/intake', { method: 'POST', body: form }));
+      } catch (err) {
+        notice('intakeNotice', 'err', `任务书解析失败，未导入新任务。${err.message}`);
+      } finally {
+        uploading = false;
+        fi.value = '';
+        updateButtons();
+      }
+    }
+
+    function readField(id, optional = false) {
+      const el = $(id);
+      const value = el.value.trim();
+      if (optional && !value && !el.validity.badInput) {
+        markInvalid(el, false);
+        return undefined;
+      }
+      let reason = '';
+      if (el.type === 'number') {
+        if (!(Number.isFinite(el.valueAsNumber) && el.valueAsNumber > 0)) reason = '须为正数';
+        else if (el.validity.rangeUnderflow) reason = `不能小于 ${el.min}`;
+        else if (el.validity.rangeOverflow) reason = `不能大于 ${el.max}`;
+      } else if (!value) reason = '不能为空';
+      markInvalid(el, !!reason);
+      if (reason) {
+        el.focus();
+        throw new Error(el.labels[0].textContent.replace(' *', '') + reason);
+      }
+      return el.type === 'number' ? el.valueAsNumber : value;
+    }
+
+    function buildPayload() {
+      const preset = readField('matPreset');
+      const inputs = {
+        shaft_system: 'integral', backlash_mm: 0.1,
+        ...intake.inputs, ...(preset === 'custom' ? intake.custom : materials[preset]),
+      };
+      for (const key of [...coreFields, 'service_life_h', 'front_drive']) inputs[key] = readField(key);
+      if (inputs.gear_type === 'helical') inputs.helix_angle_deg = readField('helix_angle_deg');
+      else if (intake.inputs.gear_type !== 'spur') delete inputs.helix_angle_deg;
+      if (inputs.front_drive === 'vbelt') {
+        inputs.i_vbelt = readField('i_vbelt');
+        inputs.vbelt_KA = readField('vbelt_KA');
+      } else if (intake.inputs.front_drive === 'vbelt') {
+        delete inputs.i_vbelt;
+        delete inputs.vbelt_KA;
+      }
+      const limits = { ...intake.limits, speed_error_pct: readField('speed_error_pct') };
+      limits.center_sum_mm = readField('center_sum_mm', true);
+      return {
+        ...intake.metadata, case_id: $('case_id').value.trim() || null,
+        mode: readField('mode'), inputs, limits,
+      };
+    }
+
+    function jobUrl(id) {
+      if (typeof id !== 'string' || !id || id === '.' || id === '..') throw new Error('任务编号无效');
+      return '/api/jobs/' + encodeURIComponent(id);
+    }
+
+    async function startGenerate() {
+      if ($('btnRun').disabled) return;
+      submitting = true;
+      updateButtons();
+      notice('formNotice');
+      try {
+        const result = await postJson('/api/generate', buildPayload());
+        selectJob(result.job_id);
+        loadHistory();
+      } catch (err) {
+        notice('formNotice', 'err', '生成请求失败。' + err.message);
+      } finally {
+        submitting = false;
+        updateButtons();
+      }
+    }
+
+    async function runMutation() {
+      if (!currentJobId || $('btnMutate').disabled) return;
+      submitting = true;
+      updateButtons();
+      notice('mutationNotice');
+      try {
+        const body = {};
+        for (const [id, key] of Object.entries(mutationFields)) {
+          const value = readField(id, true);
+          if (value !== undefined) body[key] = value;
+        }
+        if ($('mut_mode').value) body.mode = $('mut_mode').value;
+        if (!Object.keys(body).length) throw new Error('请填写要修改的参数或选择新的生成模式');
+        const result = await postJson(jobUrl(currentJobId) + '/mutate', body);
+        selectJob(result.job_id);
+        loadHistory();
+      } catch (err) {
+        notice('mutationNotice', 'err', '改参重算失败。' + err.message);
+      } finally {
+        submitting = false;
+        updateButtons();
+      }
+    }
+
+    function selectJob(id) {
+      jobUrl(id);
+      clearTimeout(pollTimer);
+      ++viewVersion;
+      currentJobId = id;
+      tracking = true;
+      updateButtons();
+      $('resultArea').style.display = 'none';
+      $('imgModal').classList.remove('show');
+      $('mutationPanel').open = false;
+      $('mutationPanel').querySelectorAll('input,select').forEach(el => {
+        el.value = '';
+        markInvalid(el, false);
+      });
+      notice('mutationNotice');
+      notice('jobNotice', 'warn', '正在读取任务 ' + id);
+      $('logBox').textContent = '正在读取任务日志…';
+      document.querySelectorAll('#stepper .step').forEach(el => el.className = 'step');
+      $('historyList').querySelectorAll('button').forEach(b =>
+        b.closest('tr').setAttribute('aria-current', b.dataset.jobId === id));
+      pollJob();
+    }
+
+    function updateSteps(job) {
+      const visible = job.mode === 'docs' ? [0, 1, 4] : job.mode === 'calc' ? [0, 1] : [0, 1, 2, 3, 4, 5];
+      document.querySelectorAll('#stepper .step').forEach((el, i) => {
+        const done = job.status === 'passed' ? (i !== 5 || job.summary?.audit?.passed === true) : i < job.stage_idx;
+        const active = job.status === 'running' && i === job.stage_idx;
+        el.className = 'step' + (visible.includes(i) ? done ? ' done' : active ? ' active' : '' : '');
+      });
+    }
+
+    async function pollJob() {
+      const version = viewVersion;
+      if (!currentJobId) return;
+      try {
+        const j = await request(jobUrl(currentJobId));
+        if (version !== viewVersion) return;
+        if (j.job_id !== currentJobId || !j.status) throw new Error('返回的任务信息不完整');
+        $('logBox').textContent = j.log_tail || (j.status === 'running' ? '运行中…' : '没有可用的运行日志');
+        updateSteps(j);
+        if (j.status === 'running') {
+          notice('jobNotice', 'warn', `${j.case_id} 正在运行，已用时 ${j.elapsed_seconds} 秒`);
+          pollTimer = setTimeout(pollJob, 1000);
+          return;
+        }
+        tracking = false;
+        notice('jobNotice');
+        renderResult(j);
+        loadHistory();
+      } catch (err) {
+        if (version !== viewVersion) return;
+        tracking = false;
+        clearTimeout(pollTimer);
+        notice('jobNotice', 'err', `读取任务失败，请从历史任务重新查看。${err.message}`);
+        $('logBox').textContent = '已停止刷新任务进度';
+      } finally {
+        if (version === viewVersion) updateButtons();
+      }
+    }
+
+    function row(parent, cells, tag = 'td') {
+      const tr = document.createElement('tr');
+      for (const value of cells) {
+        const cell = document.createElement(tag);
+        cell.append(value ?? '—');
+        tr.append(cell);
+      }
+      parent.append(tr);
+      return tr;
+    }
+
+    async function loadHistory() {
+      const version = ++historyVersion;
+      $('btnRefreshHistory').disabled = true;
+      try {
+        const jobs = await request('/api/jobs');
+        if (version !== historyVersion) return;
+        if (!Array.isArray(jobs)) throw new Error('历史任务列表格式错误');
+        const rows = document.createDocumentFragment();
+        for (const j of jobs) {
+          const base = jobUrl(j.job_id);
+          const link = element('button', j.case_id || j.job_id);
+          link.dataset.jobId = j.job_id;
+          link.disabled = submitting;
+          link.onclick = () => selectJob(j.job_id);
+          const name = document.createElement('div');
+          name.append(link, element('small', j.job_id));
+          const status = j.status === 'passed'
+            ? (j.mode === 'docs' ? '预演通过' : '已完成')
+            : j.status === 'running' ? '运行中' : j.status === 'failed' ? '失败' : '未完成';
+          const zip = element('a', 'ZIP');
+          zip.href = base + '/zip';
+          zip.download = '';
+          const tr = row(rows, [name, j.mode?.toUpperCase(), status, `${j.elapsed_seconds ?? '—'} s`,
+            j.status === 'passed' ? zip : '—']);
+          tr.setAttribute('aria-current', j.job_id === currentJobId);
+        }
+        if (!jobs.length) row(rows, ['暂无历史任务']).firstChild.colSpan = 5;
+        $('historyList').replaceChildren(rows);
+        notice('historyNotice');
+      } catch (err) {
+        if (version === historyVersion) notice('historyNotice', 'err', '历史任务加载失败。' + err.message);
+      } finally {
+        if (version === historyVersion) $('btnRefreshHistory').disabled = false;
+      }
+    }
+
+    function showAudit(job, audit) {
+      const st = $('scoreText');
+      const passed = job.status === 'passed';
+      const hasAudit = Number.isFinite(audit.total_score);
+      const auditPassed = audit.passed === true && audit.verdict !== 'FAIL';
+      st.className = 'score-num';
+      if (!passed || audit.passed === false || audit.verdict === 'FAIL') {
+        st.textContent = job.status === 'failed' || passed ? '任务失败' : '任务未完成';
+        st.classList.add('fail');
+      } else if (hasAudit && auditPassed) {
+        st.textContent = 'PASS';
+        st.classList.add('pass');
+      } else if (!hasAudit && job.mode === 'docs') {
+        st.textContent = '预演通过（仅计算与说明书，尚未运行 NX 12 / AutoCAD 5C 与独立 10 域验收）';
+        st.classList.add('preview');
+      } else if (!hasAudit && job.mode === 'calc') {
+        st.textContent = '计算通过（仅机械计算，尚未运行独立验收）';
+        st.classList.add('preview');
+      } else {
+        st.textContent = '未获得完整的独立验收结论';
+        st.classList.add('preview');
+      }
+      if (hasAudit) st.textContent += ` · ${audit.total_score} / 100`;
+      const table = $('auditTable');
+      table.replaceChildren();
+      const domains = Object.entries(audit.domain_scores || {});
+      if (domains.length) {
+        row(table, ['验收域', '得分'], 'th');
+        for (const [name, score] of domains) row(table, [name, `${score?.score ?? '—'} / ${score?.weight ?? '—'}`]);
+      } else {
+        row(table, [hasAudit ? '无分域评分明细' : '暂无独立验收报告']);
+      }
+    }
+
+    function showMetrics(m) {
+      const table = $('metricsTable');
+      const fmt = (value, digits = 2) => Number.isFinite(value) ? value.toFixed(digits) : '—';
+      table.replaceChildren();
+      row(table, ['项目', '数值'], 'th');
+      if (m.motor?.model) row(table, ['电动机', `${m.motor.model} (${m.motor.power_kw ?? '—'} kW)`]);
+      if (m.i_total != null) row(table, ['总传动比 / I / II', `${fmt(m.i_total, 3)} (${fmt(m.i1)} / ${fmt(m.i2)})`]);
+      for (const [name, stage] of [['高速级', m.stage1], ['低速级', m.stage2]]) {
+        if (stage?.mn_mm != null) row(table, [name, `mn=${stage.mn_mm} | ${stage.z1}/${stage.z2} | a=${fmt(stage.a_mm)} mm`]);
+      }
+      const brg = m.bearings;
+      if (brg?.shaft_I) row(table, ['三轴轴承', [brg.shaft_I, brg.shaft_II, brg.shaft_III].join(' / ')]);
+      const vb = m.vbelt;
+      if (vb) row(table, ['前置 V 带', `${vb.belt_type}型 × ${vb.z}根，KA=${vb.K_A}，Fp=${vb.Fp_N} N`]);
+      if (table.rows.length === 1) row(table, ['暂无设计参数']).firstChild.colSpan = 2;
+    }
+
+    function renderResult(j) {
+      const summary = j.summary || {};
+      showAudit(j, summary.audit || {});
+      showMetrics(summary.metrics || {});
+      $('jobMeta').textContent = `编号：${j.case_id} | 模式：${j.mode.toUpperCase()} | 耗时：${j.elapsed_seconds}s | 门禁：${summary.gate_state || '—'}`;
+      const base = jobUrl(j.job_id);
+      const fileUrl = rel => base + '/file/' + rel.split('/').map(encodeURIComponent).join('/');
+      $('btnZip').href = base + '/zip';
+      $('btnZip').style.display = j.status === 'passed' ? 'inline-flex' : 'none';
+      const pdf = (summary.reports || []).find(rel => /^reports\/[^/\\]+\.pdf$/i.test(rel));
+      $('btnPdf').style.display = pdf ? 'inline-flex' : 'none';
+      if (pdf) $('btnPdf').href = fileUrl(pdf);
+      else $('btnPdf').removeAttribute('href');
+
+      const gallery = $('gallery');
+      gallery.replaceChildren();
+      for (const rel of summary.drawings || []) {
+        if (!/^drawings_5c\/[^/\\]+\.png$/i.test(rel)) continue;
+        const thumb = document.createElement('button');
+        thumb.className = 'thumb';
+        const img = document.createElement('img');
+        img.src = fileUrl(rel);
+        img.alt = rel;
+        thumb.onclick = () => {
+          $('modalImg').src = img.src;
+          $('imgModal').classList.add('show');
+        };
+        thumb.append(img, element('span', rel.split('/').pop()));
+        gallery.append(thumb);
+      }
+      $('galleryWrap').style.display = gallery.childElementCount ? 'block' : 'none';
+      $('resultArea').style.display = 'block';
+    }
+
+    async function openFolder() {
+      const version = viewVersion;
+      try {
+        await request(jobUrl(currentJobId) + '/open-folder', { method: 'POST' });
+      } catch (err) {
+        if (version === viewVersion) notice('jobNotice', 'err', '无法打开交付文件夹。' + err.message);
+      }
+    }
+
+    toggleFields();
+    loadEnv();
+    loadPresets();
+    loadV11Knowledge();
+    loadHistory();
+  </script>
+</body>
+</html>
