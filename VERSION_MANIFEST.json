@@ -1,9 +1,9 @@
 {
   "product": "Reducer Course-Design Workbench v1.1",
   "version": "1.1.0",
-  "generated_at": "2026-12-20T19:19:25",
+  "generated_at": "2026-12-20T19:41:45",
   "file_count": 165,
-  "total_bytes": 2072396,
+  "total_bytes": 2076822,
   "files": [
     {
       "path": ".gitattributes",
@@ -32,8 +32,8 @@
     },
     {
       "path": "apps/course_design_workbench/static/index.html",
-      "bytes": 51533,
-      "sha256": "c1b7b52bc4a1c070d515eee9221312e417c5a131c60fec701aadc1fe0fef9f9f"
+      "bytes": 51555,
+      "sha256": "67881fd06db89b52aa4a4e99e9cd611a5839308ef2f7dee97a83e3a0a08f0d7a"
     },
     {
       "path": "backend/__init__.py",
@@ -398,7 +398,7 @@
     {
       "path": "README.md",
       "bytes": 5559,
-      "sha256": "57d6f2a301789c23c8d2e749c0639a0947a678ee500363672c58e2ef84135971"
+      "sha256": "2f4c3fd3254b300ed8666e6244de698aaac5931f779f7b28f6c15fb87f5513c0"
     },
     {
       "path": "requirements-optional.txt",
@@ -557,8 +557,8 @@
     },
     {
       "path": "skills/mechanical-design/scripts/task_intake.py",
-      "bytes": 27651,
-      "sha256": "16d3b7a5d494659ae52b4f267beffc2230dc78b9200db148e2706bf39a3e4c6f"
+      "bytes": 32055,
+      "sha256": "a9f3627fb1ae16954a679327b7c630e6134988c63553a022d4f254097dcf9693"
     },
     {
       "path": "skills/mechanical-design/scripts/translate.py",

@@ -1,9 +1,11 @@
 """Stage 12D: Multi-format real course-design task intake (JSON/MD/TXT/DOCX/PDF/Image+OCR) & missing-parameter triage."""
 from __future__ import annotations
 
+import html
 import json
 import math
 import re
+import shutil
 import subprocess
 import tempfile
 import unicodedata
@@ -94,19 +96,118 @@ Write-Output $res.Text
         return "", f"winrt_ocr_exception:{exc}"
 
 
+def _read_docx_text(path: Path) -> str:
+    doc = Document(path)
+    lines = [a.text for a in doc.paragraphs if a.text.strip()]
+    for t in doc.tables:
+        for r in t.rows:
+            lines.append(" ".join(c.text.strip() for c in r.cells if c.text.strip()))
+    return "\n".join(lines)
+
+
+def _decode_rtf_text(raw: bytes) -> str:
+    text = raw.decode("ascii", errors="ignore")
+    def _hex_sub(m: re.Match[str]) -> str:
+        bs = bytes(int(h, 16) for h in re.findall(r"\\'([0-9a-fA-F]{2})", m.group(0)))
+        return bs.decode("gb18030", errors="ignore")
+    text = re.sub(r"(?:\\'[0-9a-fA-F]{2})+", _hex_sub, text)
+    text = re.sub(r"\\u(-?\d+)\??", lambda m: chr(int(m.group(1)) & 0xFFFF), text)
+    text = re.sub(r"\\(?:par|line|row)\b\s?", "\n", text)
+    text = re.sub(r"\\(?:tab|cell)\b\s?", "\t", text)
+    text = re.sub(r"\\[a-zA-Z]+-?\d*\s?", "", text)
+    text = text.replace("{", "").replace("}", "")
+    return "\n".join(ln.strip() for ln in text.splitlines() if ln.strip())
+
+
+def _convert_doc_via_com(src: Path, dst_docx: Path) -> bool:
+    src_s = str(src.resolve()).replace("'", "''")
+    dst_s = str(dst_docx.resolve()).replace("'", "''")
+    ps_script = f"""
+$ErrorActionPreference = 'Stop'
+foreach ($prog in @('Word.Application', 'KWPS.Application', 'WPS.Application')) {{
+    $app = $null
+    $doc = $null
+    try {{
+        $app = New-Object -ComObject $prog
+        $app.Visible = $false
+        try {{ $app.DisplayAlerts = 0 }} catch {{}}
+        $doc = $app.Documents.Open('{src_s}', $false, $true, $false)
+        try {{
+            $doc.SaveAs2('{dst_s}', 16)
+        }} catch {{
+            $doc.SaveAs('{dst_s}', 16)
+        }}
+        if (Test-Path '{dst_s}') {{ exit 0 }}
+    }} catch {{
+    }} finally {{
+        if ($doc) {{ try {{ $doc.Close($false) }} catch {{}} }}
+        if ($app) {{ try {{ $app.Quit() }} catch {{}} }}
+    }}
+}}
+exit 1
+"""
+    try:
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps_script],
+            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+        )
+        return proc.returncode == 0 and dst_docx.is_file() and dst_docx.stat().st_size > 0
+    except Exception:
+        return False
+
+
+def _extract_legacy_doc(path: Path) -> tuple[str, str]:
+    raw = path.read_bytes()
+    head = raw[:512].lstrip()
+    head_l = head.lower()
+    if raw.startswith(b"PK\x03\x04"):
+        return _read_docx_text(path), "doc_zip_docx"
+    if head_l.startswith((b"<html", b"<!doctype", b"<?xml")) or b"<w:worddocument" in raw[:4096].lower():
+        txt = raw.decode("utf-8", errors="ignore")
+        if "\ufffd" in raw.decode("utf-8", errors="replace"):
+            txt = raw.decode("gb18030", errors="ignore")
+        txt = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", txt, flags=re.IGNORECASE | re.DOTALL)
+        txt = re.sub(r"<(?:br|/p|/div|/tr|/li)[^>]*>", "\n", txt, flags=re.IGNORECASE)
+        txt = re.sub(r"<[^>]+>", " ", txt)
+        return html.unescape(txt).strip(), "doc_html_text"
+    if head_l.startswith(b"{\\rtf"):
+        return _decode_rtf_text(raw), "rtf_direct"
+    with tempfile.TemporaryDirectory(prefix="doc_conv_") as td:
+        out_docx = Path(td) / "converted.docx"
+        if _convert_doc_via_com(path, out_docx):
+            return _read_docx_text(out_docx), "doc_com_docx"
+        soffice = shutil.which("soffice") or shutil.which("libreoffice")
+        if soffice:
+            try:
+                proc = subprocess.run(
+                    [soffice, "--headless", "--convert-to", "docx", "--outdir", td, str(path.resolve())],
+                    capture_output=True, text=True, timeout=60,
+                )
+                conv = Path(td) / (path.stem + ".docx")
+                if proc.returncode == 0 and conv.is_file():
+                    return _read_docx_text(conv), "doc_soffice_docx"
+            except Exception:
+                pass
+    # Last-resort printable UTF-16LE scan for OLE2 binary .doc
+    if raw.startswith(b"\xd0\xcf\x11\xe0"):
+        u16 = raw.decode("utf-16le", errors="ignore")
+        chunks = re.findall(r"[\u4e00-\u9fffA-Za-z0-9\s.,:;()\-+*/=±°%·Φφμ×]{8,}", u16)
+        cleaned = "\n".join(c.strip() for c in chunks if c.strip())
+        if len(cleaned) >= 20:
+            return cleaned, "doc_ole_text_fallback"
+    raise ValueError("无法直接解析旧版二进制 .doc 文件（本机未检测到 Word/WPS/LibreOffice），请用 Word/WPS 另存为 .docx 或 .pdf 后重新拖入。")
+
+
 def extract_text_from_file(source_path: Path, ocr_text_override: str | None = None) -> tuple[str, str]:
-    """Extract raw text from .md/.txt/.docx/.pdf/.png/.jpg."""
+    """Extract raw text from .md/.txt/.doc/.docx/.wps/.rtf/.pdf/.png/.jpg."""
     p = Path(source_path)
     ext = p.suffix.lower()
     if ext in (".md", ".txt"):
         return p.read_text(encoding="utf-8-sig"), "text_direct"
     if ext == ".docx":
-        doc = Document(p)
-        lines = [a.text for a in doc.paragraphs if a.text.strip()]
-        for t in doc.tables:
-            for r in t.rows:
-                lines.append(" ".join(c.text.strip() for c in r.cells if c.text.strip()))
-        return "\n".join(lines), "docx_direct"
+        return _read_docx_text(p), "docx_direct"
+    if ext in (".doc", ".wps", ".rtf"):
+        return _extract_legacy_doc(p)
     if ext == ".pdf":
         with fitz.open(p) as doc:
             text = "\n".join(page.get_text() for page in doc).strip()
